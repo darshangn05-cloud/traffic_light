@@ -1,0 +1,33 @@
+
+module tb_traffic_light;
+  reg clk;
+  reg reset;
+  wire [1:0] state;
+  wire [1:0] roadA;
+  wire [1:0] roadB;
+  
+  traffic_light dut(
+    .clk(clk),
+    .reset(reset),
+    .state(state),
+    .roadA(roadA),
+    .roadB(roadB)
+  );
+  initial begin 
+    clk=0;
+  end
+  
+  
+  initial 
+    begin
+    $monitor("time=%0t clk=%b reset=%b state=%b roadA=%b roadB=%b", $time, clk, reset, state, roadA, roadB);
+    
+    reset=1;
+    #20;
+    reset=0;
+    #100;
+    $finish;
+  end
+  always #10 clk=~clk;
+ endmodule 
+    
